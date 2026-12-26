@@ -4,14 +4,14 @@ Networking labs by David Galarraga, Cybersecurity student at Florida Internation
 
 ## Certifications
 
-| Certification | Earned | Valid through |
-|---|---|---|
-| Cisco Certified Network Associate (CCNA) | July 23, 2026 | July 23, 2029 |
-| CompTIA Security+ (SY0-701) | April 7, 2026 | April 7, 2029 |
+| Certification | Earned | Valid through | Badge |
+|---|---|---|---|
+| Cisco Certified Network Associate (CCNA) | July 23, 2026 | July 23, 2029 | [Verify on Credly](https://www.credly.com/badges/1041b67a-1612-49e9-b96d-e7f8f9e05693) |
+| CompTIA Security+ (SY0-701) | April 7, 2026 | April 7, 2029 | [Verify on Credly](https://www.credly.com/badges/54b5c4a4-f19c-4dc1-9efc-ea8e77c198f9) |
 
 <img src="certifications/ccna-certificate.png" alt="CCNA certificate" width="400"> <img src="certifications/security-plus-certificate.png" alt="CompTIA Security+ certificate" width="400">
 
-ID and verification numbers are covered. I can share them on request.
+ID numbers are covered in the images. Use the Credly links to verify.
 
 ## Completed coursework
 
