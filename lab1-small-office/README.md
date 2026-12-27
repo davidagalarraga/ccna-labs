@@ -1,6 +1,6 @@
 # Lab 1: Small office network
 
-A small office where Staff and Guest share the same switches but stay separated. One router handles traffic between VLANs, hands out IP addresses, and blocks Guest from Staff and the network gear.
+A small office where Staff and Guest share the same switches but stay separated. One router handles traffic between VLANs, hands out IP addresses, and blocks Guest from Staff and the switch management network.
 
 **Built in:** Cisco Packet Tracer 9.0.1, with one 2911 router, two 2960 switches and six PCs
 
@@ -47,19 +47,11 @@ Extended IP access list Block-guest
     20 permit ip any any (9 match(es))
 ```
 
-## What broke and how I fixed it
+## Troubleshooting
 
-**DHCP exclusions covered everything.** I typed a subnet mask after `ip dhcp excluded-address`, but the command takes a first and last address. The router read it as a range up to 255.255.255.0, so both pools were excluded. I removed those lines and excluded only .1 to .10 in each subnet.
-
-**The ACL did nothing.** I applied it to empty subinterfaces (G0/1.1 and G0/1.2) instead of the real Guest one (G0/1.20). A ping from Guest to Staff still went through, and `show access-lists` had no matches. Moving it to G0/1.20 fixed it. I also added a second deny rule, because the first version only covered Staff and not Management.
-
-**Guest could reach the switches without going through the router.** I had given each switch an IP in VLANs 10 and 20. Guest could open an SSH login on 192.168.20.2 directly, and the router's ACL never saw that traffic. I removed those interfaces, so the switches only have an IP in VLAN 99.
-
-## What I would improve
-
-- Guest can still reach the SSH login on R1 through its own gateway address. An `access-class` on the VTY lines would limit logins to Staff.
-- The console ports have no password.
-- Unused switch ports are still on. They should be shut down.
+- **The DHCP exclusions covered both pools.** I had used a subnet mask in `ip dhcp excluded-address`, where the command expects an end address. I changed it to exclude only .1 to .10.
+- **Guest could still reach Staff.** `show access-lists` had zero matches, which showed the ACL was on the wrong subinterface. I moved it to G0/1.20 and added a rule for Management.
+- **Guest could reach the switches without crossing the router.** Both switches had extra IPs in VLANs 10 and 20. I removed them, so the switches only answer in VLAN 99.
 
 ## Files
 
