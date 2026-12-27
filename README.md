@@ -49,5 +49,5 @@ Topics covered: single-area OSPFv2, DR/BDR election, default route propagation, 
 Networks I design and build from scratch. Each one includes a diagram, device configs, test results, and notes on what broke and how I fixed it.
 
 - [x] [Small office](lab1-small-office): VLANs, router-on-a-stick, DHCP, guest isolation with an ACL, SSH
-- [ ] Two offices: OSPF, NAT/PAT, link failure testing
+- [x] [Two offices](lab2-two-offices): OSPF, NAT/PAT, link failure testing
 - [ ] Secure and redundant: EtherChannel, HSRP, port security, DHCP snooping
